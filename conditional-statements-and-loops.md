@@ -80,6 +80,9 @@ Two new methods are introduced:
 - `move_straight()`: As its name says, this method will allow you to start moving the robot in a straight line.
 - `stop_robot()`: As its name says, this method will allow you to stop the robot from moving.
 
+<br>
+
+Now,
 - Inside the robot_control folder, create a new Python script named `test_if.py`.
 - Inside the script, create a program that reproduces the flowchart shown below:
 
