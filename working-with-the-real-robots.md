@@ -1,0 +1,266 @@
+# Working with the real robots
+
+## Prerequisite
+Install dependencies:
+```sh
+sudo apt-get install ros-noetic-hector-sensors-description
+```
+
+**Connect to _jackal-xxx-wlan_ WiFi network**
+
+_Password_: syntheticfastorange
+
+<br>
+
+**Connect to the robot**
+
+Jackal IP Addresses
+https://wiki.oxfordrobots.com/pages/viewpage.action?pageId=321945607
+```sh
+ssh ori@<MVC_robot_ip_addres>
+Password: bl0ckmaniawa$p
+```
+
+Example for the _Jackal 104_:
+```sh
+ssh ori@192.168.1.41
+```
+
+You can do a quick test:
+In the same terminal where you ssh the robot
+```sh
+rostopic pub /cmd_vel geometry_msgs/Twist -r 10 -- '[0.1, 0.0, 0.0]' '[0.0, 0.0, -0.0]'
+```
+
+<br>
+
+**Configuring your base station (your PC)**
+
+Edit your `.bashrc`
+Add the following lines:
+
+```sh
+# Jackal
+export ROS_MASTER_URI=http://<LLC_IP>:11311 
+export ROS_IP=<your_IP>
+```
+
+Example for the _Jackal 104_:
+```sh
+export ROS_MASTER_URI=http://192.168.1.40:11311 
+export ROS_IP=192.168.1.151 #this is my IP address
+```
+
+To find your IP address you can use the ifconfig command
+
+Example:
+In a terminal:
+```sh
+ifconfig
+```
+
+You should see something like this:
+
+**add ifconfig image**
+
+Configuring your `/etc/hosts`
+Edit your `/etc/hosts` and add:
+```sh
+<MVC_IP_ADDRESS> ori-mvc-nuc-00X
+<LLC_IP_ADDRESS> cpr-jackal-10X-llc
+```
+Note that X is the Jackal number
+
+Example for _Jackal 104_
+```sh
+192.168.1.41 ori-mvc-nuc-004
+192.168.1.40 cpr-jackal-104-llc
+```
+
+<br>
+<br>
+
+## Launching the lidar
+In a terminal: MVC / robot - Start the lidar
+```sh
+ssh ori@<MVC_robot_ip_addres> 
+roslaunch ori_jackals lidar.launch
+```
+Default topic name: `/front/scan`
+
+Example for _Jackal 104_
+```sh
+ssh ori@192.168.1.41
+roslaunch ori_jackals lidar.launch
+````
+
+Visualising the lidar
+In a terminal in your local
+```sh
+rviz
+```
+
+You should see something like this:
+
+**add rviz init view image**
+
+Add a `LaserScan` visualisation
+Select the topic `/front/scan`
+Set Fixed Frame: `fh_hokuyo`
+
+You should see something like this:
+
+**add laserscan vis rviz image**
+
+<br>
+<br>
+
+## Basic Mapping
+You will need _4_ terminals open. Power up the robot and when the link light comes on, connect to the `Jackal-XXX-wlan` wireless network.
+
+Build the map
+
+_Terminal 1_ : MVC - Start the lidar
+```sh
+ssh ori@<MVC_robot_ip_addres> 
+roslaunch ori_jackals lidar.launch
+```
+
+Example for _Jackal 104_
+```sh
+ssh ori@192.168.1.41
+roslaunch ori_jackals lidar.launch
+```
+
+_Terminal 2_ : MVC - Run gmapping
+```sh
+ssh ori@<MVC_robot_ip_addres> 
+roslaunch jackal_navigation gmapping.launch
+```
+ 
+Example for the _Jackal 104_
+```sh
+ssh ori@192.168.1.41
+roslaunch jackal_navigation gmapping.launch
+```
+
+_Terminal 3_ : Remote PC - Visualise
+```sh
+roslaunch jackal_viz view_robot.launch
+```
+Add a _Map_ visualisation
+
+You should see something like this:
+
+**add jackal with interactive markers image from rviz**
+
+Drive the robot around to build up a map using interactive markers in RViz.
+
+_Note_: If Interactive markers not showing, run the following command in a terminal:
+
+```sh
+roslaunch interactive_marker_twist_server interactive_markers.launch
+```
+
+
+When the map seem to be ready...
+
+_Terminal 4_ : MVC - Save the map
+```sh
+ssh ori@<MVC_robot_ip_addres> 
+cd /home/ori/maps
+rosrun map_server map_saver
+```
+
+Once the map is saved, you can stop gmapping in _Terminal 2_, using _Ctrl+C_.
+
+Navigate the map
+_Terminal 1_ : MVC - Start the lidar
+```sh
+ssh ori@<MVC_robot_ip_addres> 
+roslaunch ori_jackals lidar.launch
+```
+
+Example for _Jackal 104_
+```sh
+ssh ori@192.168.1.41
+roslaunch ori_jackals lidar.launch
+```
+
+_Terminal 2_ : MVC - Run AMCL
+```sh
+ssh ori@<MVC_robot_ip_addres> 
+roslaunch jackal_navigation amcl_demo.launch map_file:=/home/ori/maps/map.yaml
+```
+
+Example for _Jackal 104_
+```sh
+ssh ori@192.168.1.41
+roslaunch jackal_navigation amcl_demo.launch map_file:=/home/ori/maps/map.yaml
+```
+
+_Terminal 3_ : Remote PC - Visualise and command autonomy
+```sh
+roslaunch jackal_viz view_robot.launch config:=localization
+```
+
+If everything is working correctly, the saved map should appear with a cost map overlaid on top and the robot sitting somewhere.
+
+You should see something like this:
+
+**add localization.rviz image**
+
+Use the `2D Pose Estimate` command in RViz to click on the map and estimate where the robot is and initialise localisation.
+
+Once localised, use the `2D Nav Goal` to tell the robot where to drive autonomously!!
+
+<br>
+<br>
+
+## Let's play some more with the robot!
+
+For the following exercises, we are going to use the methods found in `robot_control_class_jackal.py`
+
+_IMPORTANT NOTE_: Remember, in order to be able to use the methods to control the robot, you will need to do two things:
+
+1. Import the Python class contained in the `robot_control_class_jackal.py` file. You can do this with the following line (place it at the top of your program).
+    ```py
+    from robot_control_class_jackal import RobotControl
+    ```
+
+2. Create an object of the class in order to be able to call the methods. You can do this with the following line:
+    ```py
+    robotcontrol = RobotControl()
+    ```
+
+Now, you will be able to call the methods from this object, like this:
+```py
+robotcontrol.move_straight_time(necessary_parameters)
+```
+
+<br>
+<br>
+
+## Exercise 1
+
+Inside the `~/work_experience_ws/src/robot_control` folder, create a new Python script named `control_jackal.py`. 
+
+Open the `control_jackal.py` file and copy the following contents:
+
+control_jackal.py
+
+```py
+from robot_control_class_jackal import RobotControl
+
+robotcontrol = RobotControl()
+
+robotcontrol.move_straight_time("forward", 0.3, 5)
+robotcontrol.turn("clockwise", 0.3, 7)
+```
+
+Execute in a terminal:
+```sh
+cd ~/work_experience_ws/src
+cd robot_control
+python control_jackal.py
+```
