@@ -256,8 +256,8 @@ rc = RobotControl()
 l = rc.get_laser_full()
 
 print ("Position 0: ", l[0])
-print ("Position 360: ", l[180])
-print ("Position 719: ", l[359])
+print ("Position 180: ", l[180])
+print ("Position 359: ", l[359])
 ```
 </details>
 
