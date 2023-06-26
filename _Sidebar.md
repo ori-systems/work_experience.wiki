@@ -57,7 +57,6 @@
   </details>
 
 
-<br>
 
 
 - **Section 2: Robot Operating System (ROS) Lab**
@@ -91,7 +90,6 @@
   </details>
 
 
-<br>
 
 
 - **Section 3: Working with the real robots**
