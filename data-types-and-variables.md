@@ -1,3 +1,18 @@
+First, let's launch the robot simulator. We can open a new terminal from the activities (top-left corner or use the window key), the side dock panel, or with the shortcut `Ctrl+Alt+T`.
+
+**Launch robot simulator** 
+```
+roslaunch turtlebot3_gazebo turtlebot3_stage_1.launch
+```
+
+**Operate the robot**
+
+In order to teleoperate the robot with the keyboard, launch the teleoperation node with the below command in a new terminal window. You can use `Ctrl+Shift+T` to open a new tab in the same window.
+```
+roslaunch turtlebot3_teleop turtlebot3_teleop_key.launch
+```
+
+
 # Data Types and Variables
 
 ## Exercise 1
