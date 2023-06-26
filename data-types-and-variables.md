@@ -279,9 +279,9 @@ Inside the `~/work_experience_ws/src/robot_control` folder, create a new Python 
     - Position 1: 5
     - Position 52: 32
     - Position 231: 0
-    - Position 644: 21
+    - Position 344: 21
 
-    Do this for the following positions in the list: `0, 50, 100, 1500, 200, 250, 300, 359`.
+    Do this for the following positions in the list: `0, 50, 100, 150, 200, 250, 300, 359`.
 
 - Finally, print the resulting dictionary.
 
