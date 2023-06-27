@@ -12,7 +12,7 @@ You can move Jackal in three different ways:
 
 1. **Publishing onto the topic `/cmd_vel` directly.**
 
-    This robot needs to publish the Twist message continuously, otherwise it will stop moving. This is normal to avoid security issues. The rate will depend on how smooth you want the movement to be. Here is an example of a 1 Hz publish:
+    This robot needs to publish the Twist message continuously, otherwise it will stop moving. This is normal for safety reasons. The rate will depend on how smooth you want the movement to be. Here is an example of a 1 Hz publish:
 
     ```sh
     rostopic pub -r 1 /cmd_vel geometry_msgs/Twist "linear:
