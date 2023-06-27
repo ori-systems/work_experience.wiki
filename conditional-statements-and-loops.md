@@ -83,7 +83,7 @@ Two new methods are introduced:
 <br>
 
 Now,
-- Inside the robot_control folder, create a new Python script named `test_if.py`.
+- Inside the `robot_control` folder, create a new Python script named `test_if.py`.
 - Inside the script, create a program that reproduces the flowchart shown below:
 
 **Add flowchart 2**
@@ -123,6 +123,7 @@ cd robot_control
 python test_if.py
 ```
 
+You can reset the world, or, in other words, go back to the initial state, from `Edit -> Reset World` or by using the `Ctrl+R` shortcut. 
 
 The program you created in the previous exercise is not very useful if we want the robot to avoid colliding with walls.
 This is because in our program, the condition (is the wall closer than 1 metre?) is only evaluated one time, when we execute the program. At that point, the wall is further than 1 metre, so we tell our robot to start moving forward. But... what happens after? As the robot starts moving forward, the wall keeps getting closer and closer. Unfortunately, we are not evaluating the condition anymore, so we can't detect that the wall has gotten closer.
