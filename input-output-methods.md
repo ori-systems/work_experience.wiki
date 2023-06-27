@@ -6,6 +6,8 @@ Input/ Output (or I/O) methods:
 To gain a deeper understanding of I/O methods in Python, please follow the link provided below. By exploring the linked resource, you can explore the various I/O methods in Python and enhance your knowledge in this fundamental aspect of the language.
 https://realpython.com/python-input-output/
 
+<br>
+
 ## Exercise 5
 Inside the `~/work_experience_ws/src/robot_control` folder, create a new Python script named `test_input.py`.
 
