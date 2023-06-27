@@ -56,6 +56,7 @@ Inside the `robot_control` folder, create a new Python script named `test_method
 - Create a new method that gets 3 integer numbers (between 0 and 359) as parameters.
 - The method will then call the `get_laser()` method using the integer numbers as parameters, in order to get the corresponding laser reading for each one.
 - Finally, it will return a list containing the 3 different laser readings. Outside the method, you will print these 3 values.
+
 Please try to do it by yourself unless you get stuck or need some inspiration. You will learn much more if you fight for each exercise.
 
 ### Solution
@@ -102,7 +103,7 @@ Both methods will _return a string_, indicating the motion they have performed.
 
 **IMPORTANT NOTE**: Remember, in order to be able to use the methods to control the robot, you will need to do two things:
 
-1. Import the Python class contained in the robot_control_class.py file. You can do this with the following line (place it at the top of your program).
+1. Import the Python class contained in the `robot_control_class.py` file. You can do this with the following line (place it at the top of your program).
 
     ```py
     from robot_control_class import RobotControl
