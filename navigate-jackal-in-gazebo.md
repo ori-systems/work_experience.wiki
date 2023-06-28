@@ -135,7 +135,7 @@ move.py
 ## How to navigate without a map
 Here you will learn how to reproduce the system that you launched in the Introduction to make Jackal navigate only with the map generated locally by the detection of obstacles.
 
-Here we will go over the files and only point out particular elements for Jackal. If you want to know more details on how navigation is performed in ROS, have a look here: http://wiki.ros.org/navigation
+Here we will go over the files and only point out particular elements for Jackal. If you want to know more details on how navigation is performed in ROS, have a look here: http://wiki.ros.org/navigation. To learn how the different components in the navigation stack interact, please have a look at http://wiki.ros.org/move_base#move_base-1.
 
 **Create the launch file for move base**
 
