@@ -264,3 +264,10 @@ cd ~/work_experience_ws/src
 cd robot_control
 python control_jackal.py
 ```
+
+<br>
+<br>
+
+## Section 2 but now on real robots
+
+Now, you have the opportunity to try things from [Introduction to Jackal in Gazebo simulator](https://github.com/ori-systems/work_experience/wiki/introduction-to-jackal-in-gazebo-simulator) and [Jackal Navigation in Gazebo](https://github.com/ori-systems/work_experience/wiki/navigate-jackal-in-gazebo) on real robots. Have fun!
