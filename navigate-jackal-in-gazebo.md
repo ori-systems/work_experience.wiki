@@ -58,7 +58,7 @@ catkin_make
 ## Exercise 3
 Create a program that moves jackal around publishing in the `/cmd_vel` topic. See how it moves. Play with the program, see if you can make Jackal move forwards, backwards, left, right and in circles. This is crucial to know what you can do with your robot.
 
-Solution:
+### Solution:
 - Inside `my_jackal_tools/scripts` create the file `move.py` (copy the solution given below)
 move.py
     ```py
@@ -138,9 +138,11 @@ Here you will learn how to reproduce the system that you launched in the Introdu
 Here we will go over the files and only point out particular elements for Jackal. If you want to know more details on how navigation is performed in ROS, have a look here: http://wiki.ros.org/navigation
 
 **Create the launch file for move base**
-This is the core of how to make Jackal move around. The package move_base makes all the path planning for you.
-You will use move_base for all the navigation, but here it only has Jackals sensors to detect obstacles.
-Here you have an example of how move_base should be launched.
+
+This is the core of how to make Jackal move around. The package `move_base` makes all the path planning for you.
+You will use `move_base` for all the navigation, but here it only has Jackals sensors to detect obstacles.
+Here you have an example of how `move_base` should be launched.
+
 odom_navigation.launch
 
 ```xml
@@ -167,7 +169,7 @@ odom_navigation.launch
 ```
 
 Here we have some elements to comment on:
-Basically `move_base` takes in configuration files of .yaml format that define everything. From which planner it's going to use, to how the maps are used or sensors.
+Basically `move_base` takes in configuration files of `.yaml` format that define everything. From which planner it's going to use, to how the maps are used or sensors.
 
 costmap_common_params.yaml
 ```yaml
@@ -272,7 +274,7 @@ TrajectoryPlannerROS:
   heading_lookahead: 0.325  #How far to look ahead in metres when scoring different in-place-rotation trajectories
   heading_scoring: false  #Whether to score based on the robot's heading to the path or its distance from the path. default false
   heading_scoring_timestep: 0.8   #How far to look ahead in time in seconds along the simulated trajectory when using heading scoring (double, default: 0.8)
-  dwa: true #Whether to use the Dynamic Window Approach (DWA)_ or whether to use Trajectory Rollout
+  dwa: false #Whether to use the Dynamic Window Approach (DWA)_ or whether to use Trajectory Rollout
   simple_attractor: false
   publish_cost_grid_pc: true
 
@@ -365,7 +367,7 @@ start_mapping.launch
 </launch>
 ```
 
-Now we can create gmapping.launch. It should be something similar to this:
+Now we can create `gmapping.launch`. It should be something similar to this:
 
 gmapping.launch
 ```xml
@@ -549,8 +551,7 @@ This should have generated two files: `mymap.pgm` and `mymap.yaml`.
 You will use the pgm image for cleaning the map generated, and the yaml is the file directly used by the PathPLanning afterwards.
 
 - Close RVIZ
-- Stop start_mapping.launch. 
-    _Ctrl+c_ in the terminal where the launch is running.
+- Stop `start_mapping.launch` with _Ctrl+c_ in the terminal where the launch is running.
 
 <br>
 <br>
