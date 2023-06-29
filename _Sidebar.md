@@ -102,5 +102,5 @@
     - [Basic Mapping](https://github.com/ori-systems/work_experience/wiki/working-with-the-real-robots#basic-mapping)
     - [Let's play some more with the robot!](https://github.com/ori-systems/work_experience/wiki/working-with-the-real-robots#lets-play-some-more-with-the-robot)
     - [Exercise 1](https://github.com/ori-systems/work_experience/wiki/working-with-the-real-robots#exercise-1)
-
+    - [Section 2 but now on real robots](https://github.com/ori-systems/work_experience/wiki/working-with-the-real-robots#section-2-but-now-on-real-robots)
   </details>
