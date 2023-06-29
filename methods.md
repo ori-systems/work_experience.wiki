@@ -83,7 +83,17 @@ print ("Reading 3: ", l[2])
 ```
 </details>
 
+Execute in a terminal:
+
+```sh
+cd ~/work_experience_ws/src
+cd robot_control
+python test_methods.py
+```
+
 <br>
+<br>
+
 
 ## Let's play some more with the robot!
 
@@ -145,6 +155,8 @@ robotcontrol.move_straight_time("forward", 0.3, 5)
 robotcontrol.turn("clockwise", 0.3, 7)
 ```
 </details>
+
+By now, you probably know how to execute this file, but in case you need a refresh, do not hesitate to go back to previous sections.
 
 <br>
 <br>
