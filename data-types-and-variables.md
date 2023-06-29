@@ -11,7 +11,9 @@ In order to teleoperate the robot with the keyboard, launch the teleoperation no
 ```
 roslaunch turtlebot3_teleop turtlebot3_teleop_key.launch
 ```
+Feel free to play around with the simulator. You can find instructions on how to move the robot in the existing terminal. Once you are done with it, please kill the node with `Ctrl+C`.
 
+<br>
 
 # Data Types and Variables
 
