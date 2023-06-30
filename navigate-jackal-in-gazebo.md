@@ -119,7 +119,7 @@ move.py
 - Make your node executable:
     Execute in a terminal:
     ```sh
-    chmod u+x ~/work_experience_ws/src/my_jackal_tools/scripts/move.py 
+    chmod u+x ~/work_experience_ws/src/work_experience/my_jackal_tools/scripts/move.py 
     ```
 
 - Run the program:
@@ -767,7 +767,7 @@ if __name__ == '__main__':
 - Make your node executable:
     Execute in a terminal:
     ```sh
-    chmod u+x ~/work_experience_ws/src/my_jackal_tools/scripts/my_send_goal.py 
+    chmod u+x ~/work_experience_ws/src/work_experience/my_jackal_tools/scripts/my_send_goal.py 
     ```
 
 - Run the program:
