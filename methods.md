@@ -158,6 +158,10 @@ robotcontrol.turn("clockwise", 0.3, 7)
 
 By now, you probably know how to execute this file, but in case you need a refresh, do not hesitate to go back to previous sections.
 
+<p align="center">
+    <img src="https://github.com/ori-systems/work_experience/blob/main/assets/section_1/test_methods2.gif">
+</p>
+
 <br>
 <br>
 
@@ -180,4 +184,6 @@ In a terminal:
 
 4. Inside the `robot_control` folder, create a new Python script that, using the same methods introduced in the previous exercise, _helps the robot to go from point A to point B_.
 
-**Add image from the doc**
+<p align="center">
+    <img src="https://github.com/ori-systems/work_experience/blob/main/assets/section_1/turtlebot_ex_11.png" width=45% height=45%>
+</p>
