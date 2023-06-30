@@ -86,7 +86,7 @@ print ("Reading 3: ", l[2])
 Execute in a terminal:
 
 ```sh
-cd ~/work_experience_ws/src
+cd ~/work_experience_ws/src/work_experience
 cd robot_control
 python test_methods.py
 ```

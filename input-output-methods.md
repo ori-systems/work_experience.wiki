@@ -37,7 +37,7 @@ print ("The laser value received is: ", a)
 Execute in a terminal:
 
 ```sh
-cd ~/work_experience_ws/src
+cd ~/work_experience_ws/src/work_experience
 cd robot_control
 python test_input.py
 ```

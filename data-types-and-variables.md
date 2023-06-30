@@ -23,7 +23,7 @@ Let's create a new Python script named `pyscript1.py`, which we will use for tes
 
 Execute in a terminal:
 ```sh
-cd ~/work_experience_ws/src
+cd ~/work_experience_ws/src/work_experience
 cd robot_control
 touch pyscript1.py
 ```
@@ -210,7 +210,7 @@ print ("The laser value received is: ", laser2)
 
 Execute in a terminal:
 ```sh
-cd ~/work_experience_ws/src
+cd ~/work_experience_ws/src/work_experience
 cd robot_control
 python variables.py
 ```
@@ -265,7 +265,7 @@ print ("Position 359: ", l[359])
 
 Execute in a terminal:
 ```sh
-cd ~/work_experience_ws/src
+cd ~/work_experience_ws/src/work_experience
 cd robot_control
 python lists.py
 ```
@@ -309,7 +309,7 @@ print (dict)
 Execute in a terminal:
 
 ```sh
-cd ~/work_experience_ws/src
+cd ~/work_experience_ws/src/work_experience
 cd robot_control
 python dictionaries.py
 ```
