@@ -5,6 +5,9 @@ Launch Gazebo:
 roslaunch jackal_gazebo jackal_world.launch config:=front_laser
 ```
 
+<p align="center">
+    <img src="https://github.com/ori-systems/work_experience/blob/main/assets/section_2/jackal_world_launch.png" width=60% height=60%>
+</p>
 
 ## Demo Move Around
 
@@ -81,7 +84,10 @@ You can move Jackal in three different ways:
     ```
 
     You should get something like this:
-    **(insert image here)**
+
+<p align="center">
+    <img src="https://github.com/ori-systems/work_experience/blob/main/assets/section_2/jackal_tools_rviz.png" width=60% height=60%>
+</p>
     
     As you can experiment, you have an interactive marker that publishes linear velocity ( red arrows) and angular turn ( blue circle).
 
@@ -109,7 +115,9 @@ Here you are going to see two examples of navigation: without map and with map.
 
     Now here you can select the icon 2D Nav Goal to set a goal for the Jackal. It will try to get there without colliding into obstacles that it detects with its Laser. These obstacles are drawn in the localCostmap that you can see as blue areas that it should not trespass. You should get a result similar to this:
 
-    (insert gift or video here)
+<p align="center">
+    <img src="https://github.com/ori-systems/work_experience/blob/main/assets/section_2/jackal_gazebo_wo_map.gif" width=75% height=75%>
+</p>
 
 
 2. **Navigate with a Map**
@@ -122,8 +130,10 @@ Here you are going to see two examples of navigation: without map and with map.
     roslaunch jackal_tools start_map_navigation.launch
     ```
 
-    (insert image here)
+<p align="center">
+    <img src="https://github.com/ori-systems/work_experience/blob/main/assets/section_2/jackal_gazebo_with_map.gif" width=75% height=75%>
+</p>
 
-    _Warning_: If your robot is not where it should be, indicate the position and orientation with the 2D Pose Estimate. Otherwise Jackal will find much more difficult to localise itself.
+
+    _Warning_: If your robot is not where it should be, indicate the position and orientation with the 2D Pose Estimate as shown above. Otherwise Jackal will find much more difficult to localise itself.
     Now here you can select the icon 2D Nav Goal to set a goal for Jackal.
-    (insert gift or video here)
