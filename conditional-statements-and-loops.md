@@ -11,8 +11,9 @@ If there is a wall in front of the robot closer than 1 metre, I will stop the ro
 
 Let's convert this thought into a flowchart, to try to understand it better:
 
-
-**add flowchart image here**
+<p align="center">
+    <img src="https://github.com/ori-systems/work_experience/blob/main/assets/section_1/if.png" width=50% height=50%>
+</p>
 
 The above flowchart may result in a Python script like this:
 
@@ -84,13 +85,9 @@ Two new methods are introduced:
 
 Now,
 - Inside the `robot_control` folder, create a new Python script named `test_if.py`.
-- Inside the script, create a program that reproduces the flowchart shown below:
-
-**Add flowchart 2**
+- Inside the script, create a program that reproduces the flowchart shown above.
 
 In the simulation, you should see how your robot starts moving because the distance to the wall is higher than 1 metre, until it crashes against the wall.
-
-**Add gif or video of the result here**
 
 
 Please try to do it by yourself unless you get stuck or need some inspiration. You will learn much more if you fight for each exercise.
@@ -123,7 +120,11 @@ cd robot_control
 python test_if.py
 ```
 
-You can reset the world, or, in other words, go back to the initial state, from `Edit -> Reset World` or by using the `Ctrl+R` shortcut. 
+<p align="center">
+    <img src="https://github.com/ori-systems/work_experience/blob/main/assets/section_1/test_if.gif">
+</p>
+
+For the Section 1, you can reset the world, or, in other words, go back to the initial state, from `Edit -> Reset World` or by using the `Ctrl+R` shortcut. 
 
 The program you created in the previous exercise is not very useful if we want the robot to avoid colliding with walls.
 This is because in our program, the condition (is the wall closer than 1 metre?) is only evaluated one time, when we execute the program. At that point, the wall is further than 1 metre, so we tell our robot to start moving forward. But... what happens after? As the robot starts moving forward, the wall keeps getting closer and closer. Unfortunately, we are not evaluating the condition anymore, so we can't detect that the wall has gotten closer.
@@ -136,7 +137,9 @@ So... how could we keep evaluating this condition in our program in order to be 
 # Loops
 In many cases, when creating more complex programs, it will be necessary to evaluate a sequence of statements repeatedly. For instance, check out the following flowchart:
 
-**Add flowchart 3 image**
+<p align="center">
+    <img src="https://github.com/ori-systems/work_experience/blob/main/assets/section_1/while.png" width=50% height=50%>
+</p>
 
 The above flowchart may result in a Python script like this:
 
@@ -162,13 +165,9 @@ To gain a deeper understanding of the different types of loops in Python, please
 
 ## Exercise 7
 - Inside the `robot_control` folder, create a new Python script named `test_while.py`
-- Inside the script, create a program that reproduces the flowchart shown below.
-
-**Add flowhchart image 4**
+- Inside the script, create a program that reproduces the flowchart shown [above](https://github.com/ori-systems/work_experience/wiki/conditional-statements-and-loops/_edit#loops).
 
 In the simulation, you should see how your robot starts moving because the distance to the wall is higher than 1 metre, initially. Then, it keeps moving until the wall is closer than 1 metre, which is when it will stop.
-
-**Add gif or video of the result here**
 
 Please try to do it by yourself unless you get stuck or need some inspiration. You will learn much more if you fight for each exercise.
 
@@ -194,6 +193,10 @@ robotcontrol.stop_robot()
 print ("Wall is at %f metres! Stop the robot!" % a)
 ```
 </details>
+
+<p align="center">
+    <img src="https://github.com/ori-systems/work_experience/blob/main/assets/section_1/test_while.gif">
+</p>
 
 <br>
 <br>
