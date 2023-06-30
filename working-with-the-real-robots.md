@@ -60,8 +60,17 @@ ifconfig
 ```
 
 You should see something like this:
-
-**add ifconfig image**
+```
+$ ifconfig
+wlp0s20f3: flags=4163<UP,BROADCAST,RUNNING,MULTICAST>  mtu 1500
+        inet 192.168.1.151  netmask 255.255.255.0  broadcast 192.168.1.255
+        inet6 fe80::56ac:5198:9c96:9247  prefixlen 64  scopeid 0x20<link>
+        ether f0:9e:4a:b1:7f:ab  txqueuelen 1000  (Ethernet)
+        RX packets 102284  bytes 115532205 (115.5 MB)
+        RX errors 0  dropped 10  overruns 0  frame 0
+        TX packets 33309  bytes 12044246 (12.0 MB)
+        TX errors 0  dropped 0 overruns 0  carrier 0  collisions 0
+```
 
 Configuring your `/etc/hosts`
 Edit your `/etc/hosts` and add:
@@ -102,7 +111,9 @@ rviz
 
 You should see something like this:
 
-**add rviz init view image**
+<p align="center">
+    <img src="https://github.com/ori-systems/work_experience/blob/main/assets/section_3/rviz_default.png" width=70% height=70%>
+</p>
 
 Add a `LaserScan` visualisation
 Select the topic `/front/scan`
@@ -110,7 +121,9 @@ Set Fixed Frame: `fh_hokuyo`
 
 You should see something like this:
 
-**add laserscan vis rviz image**
+<p align="center">
+    <img src="https://github.com/ori-systems/work_experience/blob/main/assets/section_3/rviz_laserscan.png" width=70% height=70%>
+</p>
 
 <br>
 <br>
@@ -152,7 +165,9 @@ Add a _Map_ visualisation
 
 You should see something like this:
 
-**add jackal with interactive markers image from rviz**
+<p align="center">
+    <img src="https://github.com/ori-systems/work_experience/blob/main/assets/section_3/rviz_gmapping.png" width=70% height=70%>
+</p>
 
 Drive the robot around to build up a map using interactive markers in RViz.
 
@@ -208,7 +223,9 @@ If everything is working correctly, the saved map should appear with a cost map 
 
 You should see something like this:
 
-**add localization.rviz image**
+<p align="center">
+    <img src="https://github.com/ori-systems/work_experience/blob/main/assets/section_3/rviz_localization.png" width=70% height=70%>
+</p>
 
 Use the `2D Pose Estimate` command in RViz to click on the map and estimate where the robot is and initialise localisation.
 
