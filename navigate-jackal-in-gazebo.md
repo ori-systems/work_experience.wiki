@@ -40,8 +40,7 @@ Create a package where you can have all your programs. Use the name `my_jackal_t
 ### Solution
 In a terminal:
 ```sh
-cd ~/work_experience_ws/
-cd src/
+cd ~/work_experience_ws/src/work_experience
 catkin_create_pkg my_jackal_tools std_msgs geometry_msgs rospy roscpp
 cd my_jackal_tools/
 mkdir launch
