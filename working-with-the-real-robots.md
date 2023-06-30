@@ -260,7 +260,7 @@ robotcontrol.turn("clockwise", 0.3, 7)
 
 Execute in a terminal:
 ```sh
-cd ~/work_experience_ws/src
+cd ~/work_experience_ws/src/work_experience
 cd robot_control
 python control_jackal.py
 ```
