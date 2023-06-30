@@ -338,7 +338,9 @@ For `globalPlanner` the `navfn/NavfnROS` is used.
 You should get the same result as in the Introduction.
 Use “2D Nav Goal” to give a goal position to the robot.
 
-**(add image here)**
+<p align="center">
+    <img src="https://github.com/ori-systems/work_experience/blob/main/assets/section_2/jackal_gazebo_wo_map.gif" width=75% height=75%>
+</p>
 
 <br>
 <br>
@@ -528,14 +530,16 @@ global_costmap:
 
 You should get something similar to this if everything is ok:
 
-**(add picture here)**
+<p align="center">
+    <img src="https://github.com/ori-systems/work_experience/blob/main/assets/section_2/jackal_gazebo_mapping.gif" width=75% height=75%>
+</p>
 
 You see that instantly it started to generate the map. Now it's time to move Jackal around.
-You can move it through the `start_teleop.launch` used in the Introduction, or through poses in the map (using 2D Nav Goal).
+You can move it through the `start_teleop.launch` used in the Introduction, or through poses in the map (using 2D Nav Goal) as shown above in the GIF.
+
 This works because you are navigating in the same way as you were in the No Map navigation. So you can use 2D Poses to generate the map.
 Just Be Careful not to give very far away poses, because remember you don't have a map and the path planning is not as good.
 
-**(insert gif or video here)**
 
 Once you have all the map as you would like, then you have to save it to be able to use it for navigation. For this you have to execute the following command:
 
@@ -671,15 +675,13 @@ amcl.launch
 - Send a goal to the robot using 2D Nav Goal icon
 
 _Note_:
-When launching, the initial localisation of the robot can be wrong
-
-**(add image error in initial localisation)**
+When launching, the initial localisation of the robot can be wrong (check the GIF below)
 
 This is because the Jackal doesn't know where it is initially, so you have to indicate the position and orientation with the _2D Estimate Pose_ icon. Once done, it should navigate without problems. It will localise itself after a few seconds of movement. You know it is well localised because all the arrows (PoseArray)are concentrated into the position of the robot.
 
-**(add gif or video here)**
-
-**(add gif or video here about send a goal with 2D Nav Goal)**
+<p align="center">
+    <img src="https://github.com/ori-systems/work_experience/blob/main/assets/section_2/jackal_gazebo_with_map.gif" width=75% height=75%>
+</p>
 
 <br>
 <br>
