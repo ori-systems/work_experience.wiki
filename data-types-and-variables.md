@@ -31,8 +31,12 @@ touch pyscript1.py
 NOTE: In linux, the touch command is used to create a new empty file from the command line.
 Alternatively, if you prefer, you can use an IDE or a text editor to create the file.
 
-After the file creation, you should end up with the following files inside your robot_control folder.
-**add img 1 here**
+After the file creation, you should end up with the following files inside your `robot_control` folder.
+
+<p align="center">
+    <img src="https://github.com/ori-systems/work_experience/blob/main/assets/section_1/vscode_files.png" width=35% height=35%>
+</p>
+
 Now, open the `pyscript1.py` file and copy the following contents inside the `pyscript1.py` script:
 
 ```py
@@ -54,7 +58,12 @@ python pyscript1.py
 
 You should get an output like this one:
 
-**add img **
+```
+[INFO] [1676363986.715301, 0.000000]: Robot Turtlebot...
+[INFO] [1676363986.716817, 0.000000]: Checking Laser...
+[INFO] [1676363986.996523, 132.004000]: Checking Laser...DONE
+The distance measured is:  2.513871192932129  m.
+```
 
 ### 1.2 Code explanation
 The first thing we can see in the script is the following line:
@@ -114,13 +123,21 @@ The parameter `ray_number`: here is where you specify a number between `0` and `
 
 Right now, this may sound a bit confusing, so let's try to explain it. As you can see in the robot in the simulation, it has a laser mounted on its top plate.
 
-*(add image here)*
+<p align="center">
+    <img src="https://github.com/ori-systems/work_experience/blob/main/assets/section_1/turtlebot_gazebo.png" width=45% height=45%>
+</p>
 
 This laser is projecting many beams (360 to be precise) in a 2D plane parallel to the ground. Those rays are measuring distance to the closest obstacle that intercepts the ray.
 Those beams are projected from the laser in all directions, covering a range of 360 degrees
 
-**img**
-**img**
+<p align="center">
+    <img src="https://github.com/ori-systems/work_experience/blob/main/assets/section_1/laser_scanner_1.png" width=45% height=45%>
+</p>
+
+
+<p align="center">
+    <img src="https://github.com/ori-systems/work_experience/blob/main/assets/section_1/laser_scanner_2.png" width=45% height=45%>
+</p>
 
 This image represents the laser beams being projected from the laser.
 
