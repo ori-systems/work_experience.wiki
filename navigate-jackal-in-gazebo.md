@@ -749,7 +749,7 @@ if __name__ == '__main__':
         rospy.loginfo("Navigation test finished.")
 ```
 - Inside `my_jackal_tools` package, create the file give above:
-    - Inside `my_jackal_tools/script`
+    - Inside `my_jackal_tools/scripts`
         - `my_send_goal.py`
 
 - Launch start_navigation_with_map.launch
