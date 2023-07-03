@@ -111,8 +111,6 @@ Here you are going to see two examples of navigation: without map and with map.
 
     This command will start the navigation with only a localCostmap generated on the fly by the laser readings. This will be used by the planner to plan the best route based on the obtsacles it detects.
 
-    (insert image here)
-
     Now here you can select the icon 2D Nav Goal to set a goal for the Jackal. It will try to get there without colliding into obstacles that it detects with its Laser. These obstacles are drawn in the localCostmap that you can see as blue areas that it should not trespass. You should get a result similar to this:
 
 <p align="center">
