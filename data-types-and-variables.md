@@ -13,6 +13,12 @@ roslaunch turtlebot3_teleop turtlebot3_teleop_key.launch
 ```
 Feel free to play around with the simulator. You can find instructions on how to move the robot in the existing terminal. Once you are done with it, please kill the node with `Ctrl+C`.
 
+For an example, have a look at this video:
+
+<div align="center">
+  <a href="https://youtu.be/5MrVGpKWQzU"><img src="https://github.com/ori-systems/work_experience/blob/main/assets/section_1/turtlebot_teleop_gazebo_2.png" alt="Turtlebot Demo" width=60%></a>
+</div>
+
 <br>
 
 # Data Types and Variables
