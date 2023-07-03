@@ -25,6 +25,9 @@ For an example, have a look at this video:
 
 ## Exercise 1
 ### 1.1 The Code
+
+_Note_: You may see that the script `pyscript1.py` is already exists. You can work with the same script or name your file `pyscript2.py` for this exercise.
+
 Let's create a new Python script named `pyscript1.py`, which we will use for testing
 
 Execute in a terminal:
