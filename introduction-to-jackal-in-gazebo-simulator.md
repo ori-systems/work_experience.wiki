@@ -89,7 +89,7 @@ You can move Jackal in three different ways:
     <img src="https://github.com/ori-systems/work_experience/blob/main/assets/section_2/jackal_tools_rviz.png" width=60% height=60%>
 </p>
     
-    As you can experiment, you have an interactive marker that publishes linear velocity ( red arrows) and angular turn ( blue circle).
+As you can experiment, you have an interactive marker that publishes linear velocity ( red arrows) and angular turn ( blue circle).
 
 <br>
 <br>
@@ -133,5 +133,5 @@ Here you are going to see two examples of navigation: without map and with map.
 </p>
 
 
-    _Warning_: If your robot is not where it should be, indicate the position and orientation with the 2D Pose Estimate as shown above. Otherwise Jackal will find much more difficult to localise itself.
-    Now here you can select the icon 2D Nav Goal to set a goal for Jackal.
+_Warning_: If your robot is not where it should be, indicate the position and orientation with the 2D Pose Estimate as shown above. Otherwise Jackal will find much more difficult to localise itself.
+Now here you can select the icon 2D Nav Goal to set a goal for Jackal.
