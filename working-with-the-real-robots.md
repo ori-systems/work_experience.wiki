@@ -148,13 +148,13 @@ roslaunch ori_jackals lidar.launch
 _Terminal 2_ : MVC - Run gmapping
 ```sh
 ssh ori@<MVC_robot_ip_addres> 
-roslaunch jackal_navigation gmapping.launch
+roslaunch jackal_navigation gmapping.launch config:=gmapping
 ```
  
 Example for the _Jackal 104_
 ```sh
 ssh ori@192.168.1.41
-roslaunch jackal_navigation gmapping.launch
+roslaunch jackal_navigation gmapping.launch config:=gmapping
 ```
 
 _Terminal 3_ : Remote PC - Visualise
