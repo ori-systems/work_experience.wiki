@@ -27,3 +27,9 @@ The tasks are divided in three sections:
 **Section 3: Working with the real robots**
 
 - [Working with the real robots](https://github.com/ori-systems/work_experience/wiki/working-with-the-real-robots)
+
+<br>
+
+**Section 4: Object detection with YOLO**
+
+- [Detecting objects with YOLO](https://github.com/ori-systems/work_experience/wiki/detecting-objects-with-yolo)
