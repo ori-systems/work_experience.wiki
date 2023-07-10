@@ -104,3 +104,5 @@
     - [Exercise 1](https://github.com/ori-systems/work_experience/wiki/working-with-the-real-robots#exercise-1)
     - [Section 2 but now on real robots](https://github.com/ori-systems/work_experience/wiki/working-with-the-real-robots#section-2-but-now-on-real-robots)
   </details>
+
+- [**Section 4: Detecting objects with Yolo**](https://github.com/ori-systems/work_experience/wiki/detecting-objects-with-yolo)
