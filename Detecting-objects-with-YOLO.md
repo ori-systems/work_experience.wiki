@@ -66,7 +66,7 @@ Now let's integrate the object detection code into our ROS code so that the came
 
 <br>
 
-# Estimating depth
+# Estimating the depth of the detected objects
 
 Our camera is actually not just a regular RGB camera but an RGB-D camera where the D stands for depth. It gives us not only an RGB-image but instead also an additional depth image. Stereo depth cameras work very similar to our own two eyes. With the help of the two different viewpoints of our eyes, we are able to perceive the depth of objects. For this purpose we will have to find the corresponding pixel in both images and use this information to geometrically reconstruct the depth. This can be done in different ways, from just taking the pixel whose colours matches best to more complex optimization problems. Additionally many stereo cameras offer active stereo, where a structured light grid (infrared) is projected into the scene to improve the depth estimate.
 
@@ -96,7 +96,7 @@ http://wiki.ros.org/tf/Tutorials/Writing%20a%20tf%20broadcaster%20%28Python%29) 
 
 <br>
 
-# Send robot to a position detected by YOLO
+# Commanding the robot to the detected objects
 Finally let's send the robot to the detected pose. For this we will have to calculate the transform in a different frame, the `map` frame, as this is where the standard `move_base` toolchain expects them to be in.
 
 ## Exercise 11: Transform listener
@@ -108,4 +108,4 @@ Finally chain the transformation from the camera to the object with `transformat
 
 ## Exercise 12: Command the robot with `move_base`
 Finally we can send the robot to the detected pose with `move_base`. How this can be done is documented [here](https://hotblackrobotics.github.io/en/blog/2018/01/29/action-client-py/).
-For sending the robot to the final pose we will have to send a valid orientation. If the point is correct but the orientation is not, the robot will immediately turn down the given goal. 
+For sending the robot to the final pose we will have to send a valid orientation. If the point is correct but the orientation is not, the robot will immediately turn down the given goal. Ideally we would want to offset the detection by a given distance so that the robot does not run over the object.
