@@ -160,7 +160,7 @@ roslaunch jackal_navigation gmapping.launch config:=gmapping
 
 _Terminal 4_ : Remote PC - Visualise
 ```sh
-roslaunch jackal_viz view_robot.launch
+roslaunch autoinspect_jackal_description view_model.launch simulation:=false
 ```
 Add a _Map_ visualisation
 
@@ -217,7 +217,7 @@ roslaunch jackal_navigation amcl_demo.launch map_file:=/home/ori/maps/map.yaml
 
 _Terminal 3_ : Remote PC - Visualise and command autonomy
 ```sh
-roslaunch jackal_viz view_robot.launch config:=localization
+roslaunch autoinspect_jackal_description view_model.launch simulation:=false
 ```
 
 If everything is working correctly, the saved map should appear with a cost map overlaid on top and the robot sitting somewhere.
