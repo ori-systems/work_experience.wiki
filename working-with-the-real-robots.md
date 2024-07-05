@@ -8,7 +8,7 @@ sudo apt-get install ros-noetic-hector-sensors-description
 
 **Connect to _jackal-x_ WiFi network**
 
-_Password_: syntheticfastorange
+_Password_: <ask_for_password>
 
 <br>
 
