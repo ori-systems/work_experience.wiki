@@ -6,7 +6,7 @@ Install dependencies:
 sudo apt-get install ros-noetic-hector-sensors-description
 ```
 
-**Connect to _jackal-xxx-wlan_ WiFi network**
+**Connect to _jackal-x_ WiFi network**
 
 _Password_: syntheticfastorange
 
@@ -15,15 +15,15 @@ _Password_: syntheticfastorange
 **Connect to the robot**
 
 Jackal IP Addresses
-https://wiki.oxfordrobots.com/pages/viewpage.action?pageId=321945607
+https://oxfordrobotics.atlassian.net/wiki/spaces/platforms/pages/322043905/Jackal+refit+networking
 ```sh
-ssh ori@<MVC_robot_ip_addres>
-Password: bl0ckmaniawa$p
+ssh ori@<MVC_robot_ip_address>
+Password: <ask_for_password>
 ```
 
-Example for the _Jackal 104_:
+Example for the _Jackal 4_:
 ```sh
-ssh ori@192.168.1.41
+ssh ori@10.0.4.3
 ```
 
 You can do a quick test:
@@ -45,10 +45,10 @@ export ROS_MASTER_URI=http://<LLC_IP>:11311
 export ROS_IP=<your_IP>
 ```
 
-Example for the _Jackal 104_:
+Example for the _Jackal 4_:
 ```sh
-export ROS_MASTER_URI=http://192.168.1.40:11311 
-export ROS_IP=192.168.1.151 #this is my IP address
+export ROS_MASTER_URI=http://10.0.4.2:11311 
+export ROS_IP=10.0.4.151 #this is my IP address
 ```
 
 To find your IP address you can use the ifconfig command
@@ -63,7 +63,7 @@ You should see something like this:
 ```
 $ ifconfig
 wlp0s20f3: flags=4163<UP,BROADCAST,RUNNING,MULTICAST>  mtu 1500
-        inet 192.168.1.151  netmask 255.255.255.0  broadcast 192.168.1.255
+        inet 10.0.4.151  netmask 255.255.255.0  broadcast 10.0.4.255
         inet6 fe80::56ac:5198:9c96:9247  prefixlen 64  scopeid 0x20<link>
         ether f0:9e:4a:b1:7f:ab  txqueuelen 1000  (Ethernet)
         RX packets 102284  bytes 115532205 (115.5 MB)
@@ -75,36 +75,47 @@ wlp0s20f3: flags=4163<UP,BROADCAST,RUNNING,MULTICAST>  mtu 1500
 Configuring your `/etc/hosts`
 Edit your `/etc/hosts` and add:
 ```sh
-<MVC_IP_ADDRESS> ori-mvc-nuc-00X
+<MVC_IP_ADDRESS> jackal-X-mvc
 <LLC_IP_ADDRESS> cpr-jackal-10X-llc
 ```
 Note that X is the Jackal number
 
-Example for _Jackal 104_
+Example for _Jackal 4_
 ```sh
-192.168.1.41 ori-mvc-nuc-004
-192.168.1.40 cpr-jackal-104-llc
+10.0.4.3 jackal-4-mvc
+10.0.4.2 cpr-jackal-104-llc
 ```
 
 <br>
 <br>
 
 ## Launching the lidar
-In a terminal: MVC / robot - Start the lidar
+In a terminal: MVC / robot - Start the 3D lidar
 ```sh
-ssh ori@<MVC_robot_ip_addres> 
-roslaunch ori_jackals lidar.launch
+ssh ori@<MVC_robot_ip_address> 
+roslaunch autoinspect_jackal_bringup sensors.launch
 ```
-Default topic name: `/front/scan`
-
-Example for _Jackal 104_
+and in another terminal let's create a 2D laser scan from it by projecting the 3D point cloud onto a plane
 ```sh
-ssh ori@192.168.1.41
-roslaunch ori_jackals lidar.launch
+ssh ori@<MVC_robot_ip_address> 
+roslaunch autoinspect_jackal_bringup laserscan.launch laser_topic:=/front/scan
+```
+
+Default topic name: `/scan`
+
+Example for _Jackal 4_
+```sh
+ssh ori@10.0.4.3
+roslaunch autoinspect_jackal_bringup sensors.launch
 ````
+followed by
+```sh
+ssh ori@10.0.4.3
+roslaunch autoinspect_jackal_bringup laserscan.launch laser_topic:=/front/scan
+```
 
 Visualising the lidar
-In a terminal in your local
+In a terminal on your local machine
 ```sh
 rviz
 ```
@@ -117,7 +128,7 @@ You should see something like this:
 
 Add a `LaserScan` visualisation
 Select the topic `/front/scan`
-Set Fixed Frame: `fh_hokuyo`
+Set Fixed Frame: `base_link`
 
 You should see something like this:
 
@@ -129,35 +140,25 @@ You should see something like this:
 <br>
 
 ## Basic Mapping
-You will need _4_ terminals open. Power up the robot and when the link light comes on, connect to the `Jackal-XXX-wlan` wireless network.
+You will need _5_ terminals open. Power up the robot and when the link light comes on, connect to the `Jackal-XXX-wlan` wireless network.
 
 Build the map
 
-_Terminal 1_ : MVC - Start the lidar
-```sh
-ssh ori@<MVC_robot_ip_addres> 
-roslaunch ori_jackals lidar.launch
-```
+Use _Terminal 1_ and _Terminal 2_ to start the 2D lidar and project into 2D as described above.
 
-Example for _Jackal 104_
+_Terminal 3_ : MVC - Run gmapping
 ```sh
-ssh ori@192.168.1.41
-roslaunch ori_jackals lidar.launch
-```
-
-_Terminal 2_ : MVC - Run gmapping
-```sh
-ssh ori@<MVC_robot_ip_addres> 
+ssh ori@<MVC_robot_ip_address> 
 roslaunch jackal_navigation gmapping.launch config:=gmapping
 ```
  
-Example for the _Jackal 104_
+Example for the _Jackal 4_
 ```sh
-ssh ori@192.168.1.41
+ssh ori@10.0.4.3
 roslaunch jackal_navigation gmapping.launch config:=gmapping
 ```
 
-_Terminal 3_ : Remote PC - Visualise
+_Terminal 4_ : Remote PC - Visualise
 ```sh
 roslaunch jackal_viz view_robot.launch
 ```
@@ -182,7 +183,7 @@ When the map seem to be ready...
 
 _Terminal 4_ : MVC - Save the map
 ```sh
-ssh ori@<MVC_robot_ip_addres> 
+ssh ori@<MVC_robot_ip_address> 
 cd /home/ori/maps
 rosrun map_server map_saver
 ```
@@ -192,25 +193,25 @@ Once the map is saved, you can stop gmapping in _Terminal 2_, using _Ctrl+C_.
 Navigate the map
 _Terminal 1_ : MVC - Start the lidar
 ```sh
-ssh ori@<MVC_robot_ip_addres> 
+ssh ori@<MVC_robot_ip_address> 
 roslaunch ori_jackals lidar.launch
 ```
 
-Example for _Jackal 104_
+Example for _Jackal 4_
 ```sh
-ssh ori@192.168.1.41
+ssh ori@10.0.4.3
 roslaunch ori_jackals lidar.launch
 ```
 
 _Terminal 2_ : MVC - Run AMCL
 ```sh
-ssh ori@<MVC_robot_ip_addres> 
+ssh ori@<MVC_robot_ip_address> 
 roslaunch jackal_navigation amcl_demo.launch map_file:=/home/ori/maps/map.yaml
 ```
 
-Example for _Jackal 104_
+Example for _Jackal 4_
 ```sh
-ssh ori@192.168.1.41
+ssh ori@10.0.4.3
 roslaunch jackal_navigation amcl_demo.launch map_file:=/home/ori/maps/map.yaml
 ```
 
