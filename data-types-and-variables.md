@@ -21,6 +21,12 @@ For an example, have a look at this video:
 
 <br>
 
+For resetting the simulation open another terminal and run:
+
+```
+rosservice call /gazebo/reset_simulation "{}"
+```
+
 # Data Types and Variables
 
 ## Exercise 1
