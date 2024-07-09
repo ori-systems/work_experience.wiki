@@ -8,7 +8,7 @@ Before starting to code let's make sure that the **Intel Realsense D435/D435i** 
 ## Exercise 1: Testing the camera
 Connect the Realsense camera to your computer and launch it by opening a terminal and typing:
 ```
-rosrun realsense2_camera rs_camera.launch
+roslaunch realsense2_camera rs_camera.launch
 ```
 This will spin up the camera driver.
 Now check the camera output with **`rqt_image_view`**:
