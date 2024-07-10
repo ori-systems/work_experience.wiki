@@ -229,7 +229,7 @@ roslaunch jackal_navigation amcl_demo.launch map_file:=/home/ori/maps/map.yaml
 
 _Terminal 4_ : Remote PC - Visualise and command autonomy
 ```sh
-roslaunch autoinspect_jackal_description view_model.launch simulation:=false
+roslaunch autoinspect_jackal_bringup view_robot.launch
 ```
 
 If everything is working correctly, the saved map should appear with a cost map overlaid on top and the robot sitting somewhere.
