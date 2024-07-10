@@ -160,7 +160,7 @@ roslaunch jackal_navigation gmapping.launch config:=gmapping
 
 _Terminal 4_ : Remote PC - Visualise
 ```sh
-roslaunch autoinspect_jackal_description view_model.launch simulation:=false
+roslaunch autoinspect_jackal_bringup view_robot.launch
 ```
 Add a _Map_ visualisation
 
@@ -194,16 +194,28 @@ Navigate the map
 _Terminal 1_ : MVC - Start the lidar
 ```sh
 ssh ori@<MVC_robot_ip_address> 
-roslaunch ori_jackals lidar.launch
+roslaunch autoinspect_jackal_bringup sensors.launch
 ```
 
 Example for _Jackal 4_
 ```sh
 ssh ori@10.0.4.3
-roslaunch ori_jackals lidar.launch
+roslaunch autoinspect_jackal_bringup sensors.launch
 ```
 
-_Terminal 2_ : MVC - Run AMCL
+_Terminal 2_ : MVC - Project the lidar into 2D
+```sh
+ssh ori@<MVC_robot_ip_address> 
+roslaunch autoinspect_jackal_bringup laserscan.launch laser_topic:=/front/scan
+```
+
+Example for _Jackal 4_
+```sh
+ssh ori@10.0.4.3
+roslaunch autoinspect_jackal_bringup laserscan.launch laser_topic:=/front/scan
+```
+
+_Terminal 3_ : MVC - Run AMCL
 ```sh
 ssh ori@<MVC_robot_ip_address> 
 roslaunch jackal_navigation amcl_demo.launch map_file:=/home/ori/maps/map.yaml
@@ -215,7 +227,7 @@ ssh ori@10.0.4.3
 roslaunch jackal_navigation amcl_demo.launch map_file:=/home/ori/maps/map.yaml
 ```
 
-_Terminal 3_ : Remote PC - Visualise and command autonomy
+_Terminal 4_ : Remote PC - Visualise and command autonomy
 ```sh
 roslaunch autoinspect_jackal_description view_model.launch simulation:=false
 ```
