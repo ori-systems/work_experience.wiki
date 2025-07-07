@@ -22,6 +22,8 @@ The tasks are divided in three sections:
 
 - [Jackal Navigation in Gazebo](https://github.com/ori-systems/work_experience/wiki/navigate-jackal-in-gazebo)
 
+- [Jackal Navigation in Gazebo 2](https://github.com/ori-systems/work_experience/wiki/navigate-jackal-in-gazebo-2)
+
 <br>
 
 **Section 3: Working with the real robots**
